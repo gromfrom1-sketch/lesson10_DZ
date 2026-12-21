@@ -54,8 +54,10 @@ def show_answer(m):
         st.caption(f":material/toll: запит {num(m['in'])} + відповідь {num(m['out'])} = "
                    f"**{num(m['in'] + m['out'])}** токенів · {CLAUDE_NAME}: "
                    f"**\\${cost(m['in'], m['out']):.5f}**")
+    elif m.get("error"):
+        st.caption(":material/toll: 0 токенів — помилка запиту, відповіді не було")
     else:
-        st.caption(":material/toll: 0 токенів — модель не викликалась")
+        st.caption(":material/toll: 0 токенів — жоден чанк не пройшов поріг, модель не викликалась")
 
 
 st.session_state.setdefault("messages", [])
@@ -115,14 +117,14 @@ if prompt:
     if sources:
         label += f", фільтр: {', '.join(sources)}"
 
-    found, tokens_in, tokens_out = [], 0, 0
+    found, tokens_in, tokens_out, error = [], 0, 0, False
     with st.chat_message("assistant"), st.spinner("Шукаю відповідь…"):
         try:
             found = search(prompt, top_k, {"source": {"$in": sources}} if sources else None)
             text, tokens_in, tokens_out = generate(prompt, [r for r in found if r["similarity"] >= threshold])
         except Exception as e:   # ключ / ліміт / мережа
-            text = f"⚠ Помилка Gemini API: {e}"
+            text, error = f"⚠ Помилка Gemini API: {e}", True
     st.session_state.messages.append({"role": "assistant", "content": text, "found": found,
                                       "threshold": threshold, "label": label,
-                                      "in": tokens_in, "out": tokens_out})
+                                      "in": tokens_in, "out": tokens_out, "error": error})
     st.rerun()
