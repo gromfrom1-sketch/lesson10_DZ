@@ -13,6 +13,7 @@
 | `compare.py` | крок 5: Chroma проти перебору з ДЗ 9 |
 | `filter_test.py` | крок 6: фільтр за `source` |
 | `ask.py` | повний RAG: пошук + відповідь моделі з джерелами |
+| `web_chat.py` | веб-чат (Streamlit) з лічильником токенів і умовною вартістю в Claude Sonnet 5.5 |
 | `report.md` | звіт |
 
 ## Запуск (Windows, PowerShell)
@@ -24,6 +25,7 @@ copy .env.example .env                  # вписати свій GEMINI_API_KEY
 .venv\Scripts\python index.py          # Записів у колекції: 44
 .venv\Scripts\python search.py
 .venv\Scripts\python ask.py "Яка знижка для бібліотек?"
+.venv\Scripts\streamlit run web_chat.py   # веб-чат
 ```
 
 Моделі: `gemini-embedding-001` (768 вимірів) для пошуку, `gemini-3.5-flash-lite` для відповідей.
