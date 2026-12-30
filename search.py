@@ -1,8 +1,5 @@
-"""Кроки 4 і 7. Пошук: лише підключення до готової колекції, без індексації."""
-
 from config import COLLECTION, THRESHOLD, TOP_K, embed, get_db
 
-# 6 питань з ДЗ 9; на останні два відповіді в базі немає
 QUESTIONS = [
     "Скільки днів іде доставка паперової книжки?",
     "Чи можна повернути електронну книжку?",
@@ -17,7 +14,6 @@ col = get_db().get_collection(COLLECTION)
 
 def search(question, k=TOP_K, where=None):
     q = embed([question], "RETRIEVAL_QUERY")[0]
-    # query_embeddings, а не query_texts: інакше Chroma візьме свою модель, несумісну з нашою
     res = col.query(query_embeddings=[q], n_results=k, where=where,
                     include=["documents", "metadatas", "distances"])
     return [{"id": id_, "section": meta["section"], "source": meta["source"], "text": doc,

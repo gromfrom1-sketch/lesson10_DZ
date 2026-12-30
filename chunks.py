@@ -1,11 +1,3 @@
-"""
-Крок 1. Дані: FAQ з ДЗ 9 (12 чанків, 7 джерел) + документи з папки docs/:
-правила видавництва (22 статті) і правила прийому рукописів (10 статей).
-
-Правила ріжемо по статтях: одна стаття — одна закінчена тема — один чанк.
-Перегляд без API:  python chunks.py
-"""
-
 import re
 from pathlib import Path
 
@@ -16,13 +8,10 @@ DOCS_DIR = Path(__file__).parent / "docs"
 
 
 def split_articles(text):
-    """Ріже текст перед кожним заголовком «## Стаття N»; заголовок лишається в чанку,
-    бо в ньому тема статті — це допомагає пошуку."""
     parts = re.split(r"^(?=## Стаття \d+)", text, flags=re.M)
     return [p.strip().removeprefix("## ") for p in parts if p.startswith("## Стаття")]
 
 
-# (джерело, розділ, текст)
 records = [(c["meta"]["source"], c["meta"]["section"], c["text"]) for c in KNOWLEDGE_BASE]
 records += [(name, article.splitlines()[0], article)
             for name in RULES
@@ -30,10 +19,10 @@ records += [(name, article.splitlines()[0], article)
 
 chunks, counters = [], {}
 for source, section, text in records:
-    i = counters.get(source, 0)          # нумерація своя в кожному документі
+    i = counters.get(source, 0)
     counters[source] = i + 1
     chunks.append({
-        "id": f"{Path(source).stem}#{i:03d}",   # стабільний ID → upsert не створює дублікатів
+        "id": f"{Path(source).stem}#{i:03d}",
         "text": text, "source": source, "chunk_index": i, "section": section,
     })
 

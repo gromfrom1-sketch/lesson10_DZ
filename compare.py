@@ -1,5 +1,3 @@
-"""Крок 5. Chroma (HNSW) проти перебору з ДЗ 9 (список Python + косинусна подібність)."""
-
 import numpy as np
 
 from chunks import chunks
@@ -9,10 +7,9 @@ from search import QUESTIONS, search
 
 def normalize(v):
     v = np.array(v)
-    return v / np.linalg.norm(v)         # після цього скалярний добуток = косинусна подібність
+    return v / np.linalg.norm(v)
 
 
-# як build_index() у ДЗ 9: вектори рахуються заново і живуть лише в пам'яті
 index = [{**c, "vector": normalize(v)}
          for c, v in zip(chunks, embed([c["text"] for c in chunks], "RETRIEVAL_DOCUMENT"))]
 

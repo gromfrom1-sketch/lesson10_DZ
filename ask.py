@@ -1,8 +1,3 @@
-"""Повний міні-RAG: пошук у Chroma → поріг → відповідь моделі з джерелами.
-
-Запуск:  python ask.py "Яка знижка для бібліотек?"
-"""
-
 import sys
 
 from google.genai import types
@@ -14,8 +9,7 @@ NO_ANSWER = "У наданих документах немає інформац�
 
 
 def generate(question, hits):
-    """Відповідь за чанками, що пройшли поріг. Повертає (текст, токени запиту, токени відповіді)."""
-    if not hits:                          # нічого релевантного — модель не викликаємо, токени не витрачаємо
+    if not hits:
         return NO_ANSWER, 0, 0
     context = "\n\n---\n\n".join(f"[Джерело: {r['source']}, {r['section']}]\n{r['text']}" for r in hits)
     prompt = f"""Ти — асистент видавництва «Зоряний лист». Відповідай ВИКЛЮЧНО на основі блоку КОНТЕКСТ.
@@ -29,7 +23,6 @@ def generate(question, hits):
     response = gclient.models.generate_content(
         model=MODEL, contents=prompt, config=types.GenerateContentConfig(temperature=0))
     u = response.usage_metadata
-    # «роздуми» моделі, якщо є, теж тарифікуються як відповідь
     tokens_out = (u.candidates_token_count or 0) + (u.thoughts_token_count or 0)
     return response.text or NO_ANSWER, u.prompt_token_count or 0, tokens_out
 

@@ -1,5 +1,3 @@
-"""Крок 3. Експеримент з помилкою: випадкові ID замість стабільних (окрема колекція)."""
-
 import uuid
 
 from chunks import chunks
@@ -8,7 +6,7 @@ from config import embed, get_db
 NAME = "kb_test_random_ids"
 db = get_db()
 texts = [c["text"] for c in chunks]
-vectors = embed(texts, "RETRIEVAL_DOCUMENT")   # один запит, вектори потрібні двічі
+vectors = embed(texts, "RETRIEVAL_DOCUMENT")
 
 col = db.get_or_create_collection(name=NAME, configuration={"hnsw": {"space": "cosine"}})
 for run in (1, 2):

@@ -1,19 +1,9 @@
-"""
-Веб-чат до бази знань видавництва «Зоряний лист» з лічильником токенів.
-
-Відповідає Gemini, а вартість рахується так, ніби це була платна Claude Sonnet 5.5.
-
-Запуск (спершу один раз index.py):
-    .venv\\Scripts\\streamlit run web_chat.py
-"""
-
 import streamlit as st
 from chromadb.errors import NotFoundError
 
 from chunks import chunks
 from config import EMBED_DIM, EMBED_MODEL, MODEL, THRESHOLD, TOP_K
 
-# ціни Anthropic API за 1 млн токенів, $ (перевірте актуальні: claude.com/pricing)
 CLAUDE_NAME, PRICE_IN, PRICE_OUT = "Claude Sonnet 5.5", 2.00, 10.00
 
 SUGGESTIONS = ["Яка знижка для бібліотек?",
@@ -122,7 +112,7 @@ if prompt:
         try:
             found = search(prompt, top_k, {"source": {"$in": sources}} if sources else None)
             text, tokens_in, tokens_out = generate(prompt, [r for r in found if r["similarity"] >= threshold])
-        except Exception as e:   # ключ / ліміт / мережа
+        except Exception as e:
             text, error = f"⚠ Помилка Gemini API: {e}", True
     st.session_state.messages.append({"role": "assistant", "content": text, "found": found,
                                       "threshold": threshold, "label": label,
