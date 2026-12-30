@@ -10,17 +10,17 @@ from google.genai import types
 HERE = Path(__file__).parent
 load_dotenv(HERE / ".env")
 
-MODEL = "gemini-3.5-flash-lite"        # генерація відповіді (ask.py)
+MODEL = "gemini-3.5-flash-lite"
 EMBED_MODEL = "gemini-embedding-001"
 EMBED_DIM = 768
 
-COLLECTION = "kb_gemini001_768"        # модель і розмірність видно в назві
-DB_PATH = str(HERE / "chroma_db")      # абсолютний шлях: база одна, звідки б не запускали
+COLLECTION = "kb_gemini001_768"
+DB_PATH = str(HERE / "chroma_db")
 
 TOP_K = 3
-THRESHOLD = 0.65                       # за таблицею порогів зі звіту ДЗ 9 (рекомендація 0.65–0.7)
+THRESHOLD = 0.65
 
-gclient = genai.Client()               # ключ береться з GEMINI_API_KEY
+gclient = genai.Client()
 
 
 def embed(texts, task_type):
