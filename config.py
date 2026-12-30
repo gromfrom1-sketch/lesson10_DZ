@@ -1,5 +1,3 @@
-"""Спільні налаштування: моделі, база Chroma, поріг і функція embed()."""
-
 from pathlib import Path
 
 import chromadb
@@ -24,7 +22,6 @@ gclient = genai.Client()
 
 
 def embed(texts, task_type):
-    """RETRIEVAL_DOCUMENT — для чанків, RETRIEVAL_QUERY — для питання."""
     resp = gclient.models.embed_content(
         model=EMBED_MODEL,
         contents=texts,
